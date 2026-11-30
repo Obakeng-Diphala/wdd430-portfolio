@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { auth } from "@/auth";
 import ProjectList from "@/components/ProjectList";
 import ProjectSearch from "@/components/ProjectSearch";
 import Pagination from "@/components/Pagination";
@@ -10,6 +11,13 @@ export default async function ProjectsPage(props: {
     page?: string;
   }>;
 }) {
+  const session = await auth();
+  const currentUserId = session?.user?.id
+    ? Number(session.user.id)
+    : null;
+  
+  const canManage = currentUserId !== null;
+
   const searchParams = await props.searchParams;
   const query = searchParams?.query || "";
   const currentPage = Number(searchParams?.page) || 1;
@@ -28,9 +36,19 @@ export default async function ProjectsPage(props: {
     <main className="mx-auto max-w-4xl p-6">
       <h1 className="mb-4 text-2xl font-bold">Projects Overview</h1>
       <ProjectSearch placeholder="Search by title or description..." />
-      <ProjectList projects={projectListItems} />
+
+      {canManage && (
+        <Link
+          href="/dashboard/projects/create"
+          className="mb-4 inline-block rounded-md bg-blue-600 px-4 py-2 text-white"
+        >
+          Create Project
+        </Link>
+      )}
+
+      <ProjectList projects={projectListItems} currentUserId={currentUserId} />
+
       <Pagination totalPages={totalPages} />
     </main>
   );
-} 
-  
+}

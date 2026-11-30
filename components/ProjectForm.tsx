@@ -34,11 +34,6 @@ export default function ProjectForm({
         <label htmlFor="title" className="block text-sm font-medium mb-1">
           Title
         </label>
-        {state.errors?.title && (
-          <p id="title-error" className="mb-1 text-sm text-red-700">
-            {state.errors.title.join(" ")} 
-          </p> 
-        })          
         <input
           id="title"
           name="title"
@@ -154,13 +149,13 @@ export default function ProjectForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Saving..." : submitLabel}
         </button>
         <Link
           href="/projects"
-          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50"
         >
           Cancel
         </Link>

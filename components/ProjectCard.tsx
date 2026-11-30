@@ -3,19 +3,27 @@ import { deleteProject } from "@/lib/actions";
 
 interface ProjectCardProps {
   id: number;
+  ownerId: number;
   title: string;
   description: string;
   technologies: string[];
   link?: string | null;
+  currentUserId: number | null;
 }
 
 export default function ProjectCard({
   id,
+  ownerId,
   title,
   description,
   technologies,
   link,
+  currentUserId,
 }: ProjectCardProps) {
+  const canManage =
+    currentUserId !== null &&
+    ownerId === currentUserId;
+
   const deleteProjectWithId = deleteProject.bind(null, id);
 
   return (
@@ -41,23 +49,25 @@ export default function ProjectCard({
         )}
       </div>
 
-      <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center gap-3">
-        <Link
-          href={`/projects/${id}/edit`}
-          className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
-        >
-          Edit
-        </Link>
-
-        <form action={deleteProjectWithId}>
-          <button
-            type="submit"
-            className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
+      {canManage && (
+        <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center gap-3">
+          <Link
+            href={`/dashboard/projects/${id}/edit`}
+            className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
-            Delete
-          </button>
-        </form>
-      </div>
+            Edit
+          </Link>
+
+          <form action={deleteProjectWithId}>
+            <button
+              type="submit"
+              className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
+            >
+              Delete
+            </button>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { auth } from "@/auth";
 
-export default function Header() {
+export default async function Header() {
+  const session = await auth();
+
   return (
     <header className="bg-blue-600 text-white py-4 shadow-md">
       <div className="max-w-4xl mx-auto px-4 flex justify-between items-center">
@@ -9,7 +12,7 @@ export default function Header() {
         </div>
 
         <nav>
-          <ul className="flex gap-6">
+          <ul className="flex items-center gap-6">
             <li>
               <Link href="/">Home</Link>
             </li>
@@ -22,6 +25,12 @@ export default function Header() {
             <li>
               <Link href="/projects">Projects</Link>
             </li>
+
+            {session?.user && (
+              <li>
+                Welcome, {session.user.email}
+              </li>
+            )}  
           </ul>
         </nav>
       </div>
