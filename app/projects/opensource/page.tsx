@@ -1,5 +1,11 @@
 import ProjectList from "@/components/ProjectList";
 import type { Project } from "@/lib/projects-db";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Open Source",
+  description: "Open-source software contributions and community projects.",
+};
 
 export default async function OpenSourceProjectsPage() {
 

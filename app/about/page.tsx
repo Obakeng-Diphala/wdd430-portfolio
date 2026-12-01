@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'Learn more about Obakeng Diphala, my background, and technical skills',
+}
+
 export default function About() {
   return (
     <main className="max-w-4xl mx-auto px-4 py-12">      

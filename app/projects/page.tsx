@@ -4,6 +4,12 @@ import ProjectList from "@/components/ProjectList";
 import ProjectSearch from "@/components/ProjectSearch";
 import Pagination from "@/components/Pagination";
 import { fetchFilteredProjects, fetchProjectPages } from "@/lib/projects-db";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "projects",
+  description: "Browse full-stack web development and software engineering projects."
+};  
 
 export default async function ProjectsPage(props: {
   searchParams?: Promise<{

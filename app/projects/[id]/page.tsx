@@ -1,5 +1,40 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectById } from "@/lib/projects-db";
+
+type Props = {
+  params: Promise<{ id: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id: idString } = await params;
+  const id = Number(idString);
+
+  if (Number.isNaN(id)) {
+    return {
+      title: "Project Not Found",
+      description: "The requested portfolio project could not be found.",
+    };
+  }
+  
+  const project = await getProjectById(id);
+
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      description: "The requested portfolio project could not be found.",
+    };
+  }
+
+  return {
+    title: project.title,
+    description: project.description,
+    openGraph: {
+      title: project.title,
+      description: project.description,
+    },
+  };
+}  
 
 export default async function ProjectPage(props: {
     params: Promise<{ id: string }>;

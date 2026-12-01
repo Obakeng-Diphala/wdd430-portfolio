@@ -3,6 +3,12 @@ import { auth } from "@/auth";
 import Link from "next/link";
 import ProjectForm from "@/components/ProjectForm";    
 import { createProject } from "@/lib/actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "New Project",
+  description: "Create and publish a new portfolio project from the dashboard.",   
+};
 
 export default async function CreateProjectPage() {
     const session = await auth();
